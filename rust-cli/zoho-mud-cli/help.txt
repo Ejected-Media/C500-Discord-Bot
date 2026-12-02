@@ -1,0 +1,42 @@
+== Zoho Books MUD Commands ==
+
+Accounting & Sync Queue (redb ACID State):
+  forge <customer> <amount> <desc>   Queue an offline Zoho Books invoice (+25 XP on sync).
+                                     Resolves <customer> via CUSTOMER_CACHE or raw Zoho ID.
+  tithe <account> <amount> <desc>    Queue an offline Zoho Books expense (+20 XP on sync).
+                                     Resolves <account> via ACCOUNT_CACHE or raw Zoho ID.
+  sync                               Trigger SyncWorker immediately to flush pending drafts
+                                     and refresh expired Zoho OAuth 2.0 tokens if needed.
+  cache                              Fetch live Zoho Books contacts and chart of accounts
+                                     into redb CUSTOMER_CACHE and ACCOUNT_CACHE tables.
+  roster [customers|accounts] [q]    List or substring-filter cached Zoho aliases and IDs
+                                     stored locally in redb for offline command lookup.
+
+Realm Navigation & Inspection:
+  look [alias]                       Inspect your current realm room, pending/DLQ queue
+                                     counts, and optionally look up a cached customer/account.
+  go <citadel|vault|sanctum>         Travel between Invoice Citadel, Expense Vault, and
+                                     Ledger Sanctum (persisted in redb player_state).
+  audit [count]                      Display the last N immutable events from fjall's
+                                     append-only audit_log (default: 10).
+  status                             Show active data_dir & export_dir paths, Zoho OAuth
+                                     token expiry, backoff timer, and redb/fjall stats.
+
+History, Export & Storage Maintenance:
+  history [N | clear | limit <N>]    List the last N saved commands, wipe history, or set
+                                     and prune the persisted cap (1..500) in redb.
+  export <json|csv> [path] [limit]   Write recent fjall audit_log events to export_dir
+                                     (or an explicit path) in formatted JSON or RFC-4180 CSV.
+  compact                            Force fjall PersistMode::SyncAll and run major LSM
+                                     compaction across audit_log and mud_transcript.
+  clear                              Wipe the local TUI multi-line output buffer without
+                                     modifying persisted fjall logs or redb state.
+  quit | exit                        Leave the MUD cleanly (runs fjall compaction on exit
+                                     when launched with --compact-on-exit).
+
+TUI Keyboard Controls (MudTui):
+  Ctrl+P / Ctrl+N                    Step backward/forward through persisted command history
+  Up / Down                          Scroll Realm Transcript 1 wrapped line up or down
+  PageUp / PageDown                  Scroll Realm Transcript half a viewport page at a time
+  End                                Jump back to the newest line in Realm Transcript
+  Esc / Ctrl+C                       Exit the TUI and restore normal terminal mode
