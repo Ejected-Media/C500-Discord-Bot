@@ -1,0 +1,13 @@
+pkg update && pkg upgrade -y
+pkg install -y rust binutils clang pkg-config
+
+
+export TMPDIR="$PREFIX/tmp"
+mkdir -p "$TMPDIR"
+
+
+export CARGO_BUILD_JOBS=2
+cargo build --release
+
+
+./target/release/zoho-mud-cli --data-dir "$HOME/zoho_mud_data" --org-id "your_org_id"
