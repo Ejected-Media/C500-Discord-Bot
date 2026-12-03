@@ -1,0 +1,9 @@
+cat << 'EOF' > ~/.env.zoho
+ZOHO_ORG_ID="your_org_id"
+ZOHO_ACCOUNTS_URL="https://accounts.zoho.com"
+ZOHO_API_DOMAIN="https://www.zohoapis.com"
+ZOHO_CLIENT_ID="1000.xxxxxxxxxxxxxxxxxxxx"
+ZOHO_CLIENT_SECRET="xxxxxxxxxxxxxxxxxxxxxxxx"
+ZOHO_REFRESH_TOKEN="1000.xxxxxxxxxxxxxxxxxxxx"
+EOF
+chmod 600 ~/.env.zoho
