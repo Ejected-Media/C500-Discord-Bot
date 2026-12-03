@@ -7,3 +7,17 @@ ZOHO_CLIENT_SECRET="xxxxxxxxxxxxxxxxxxxxxxxx"
 ZOHO_REFRESH_TOKEN="1000.xxxxxxxxxxxxxxxxxxxx"
 EOF
 chmod 600 ~/.env.zoho
+
+
+chmod +x ~/zoho-mud-cli/run_zoho_mud.sh
+
+
+SEED_OAUTH=1 ~/zoho-mud-cli/run_zoho_mud.sh
+
+
+~/zoho-mud-cli/run_zoho_mud.sh
+
+
+~/zoho-mud-cli/run_zoho_mud.sh --rebuild --plain-cli
+
+
