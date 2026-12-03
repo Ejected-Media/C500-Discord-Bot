@@ -1,0 +1,15 @@
+src/
+├── main.rs          # CLI entry point (clap), opens redb + fjall stores, spawns sync worker, starts TUI loop
+├── storage/
+│   ├── mod.rs       # StorageEngine wrapper, shared table/keyspace handles, timestamp & big-endian key helpers
+│   ├── redb_store.rs# ACID tables (offline_drafts, dlq_drafts, player_state, zoho_auth, customer_cache, account_cache)
+│   └── fjall_store.rs# Append-only LSM partitions (audit_log, mud_transcript) and chronological range readers
+├── zoho/
+│   ├── mod.rs       # Zoho Books client facade, organization_id scoping, endpoint builders (/books/v4)
+│   ├── auth.rs      # OAuth 2.0 token cache + refresh flow persisted in redb zoho_auth table
+│   └── sync.rs      # Background/manual sync worker: lease claiming, backoff, 401 refresh, XP & fjall audit writes
+├── mud/
+│   ├── mod.rs       # MUD world state, rooms (Invoice Citadel, Expense Vault, Ledger Sanctum), leveling rules
+│   ├── commands.rs  # Command parser & handlers for forge, tithe, look, sync, and DLQ inspection/retry
+│   └── tui.rs       # ratatui + crossterm multi-pane terminal view (room/status bar, command input, log/audit panes)
+└── models.rs        # Shared serializable structs: OfflineDraft, DraftKind, DraftStatus, PlayerProgress, AuditEvent
